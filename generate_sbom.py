@@ -6,7 +6,7 @@ Script to generate CycloneDX SBOM from Conan dependencies and convert PURLs
 import json
 import subprocess
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 import uuid
 
 def get_conan_dependencies():
@@ -53,7 +53,7 @@ def create_cyclonedx_sbom(conan_data):
         "serialNumber": f"urn:uuid:{uuid.uuid4()}",
         "version": 1,
         "metadata": {
-            "timestamp": datetime.utcnow().isoformat() + "Z",
+            "timestamp": datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'),
             "tools": [
                 {
                     "vendor": "Custom",
@@ -64,7 +64,8 @@ def create_cyclonedx_sbom(conan_data):
             "component": {
                 "type": "application",
                 "name": "conan-sbom-example",
-                "version": "1.0.0"
+                "version": "1.0.0",
+                "purl": "pkg:generic/conan-sbom-example@1.0.0"
             }
         },
         "components": components
