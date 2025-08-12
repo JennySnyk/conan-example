@@ -1,0 +1,31 @@
+# Build directories
+build/
+venv/
+
+# Conan files
+.conan/
+.conan2/
+
+# Generated files
+sbom.json
+conan.lock
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+CMakeUserPresets.json
+
+# Compiled binaries
+example
+*.exe
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
